@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube My Style
 // @namespace    https://github.com/hirohiro716/
-// @version      2.3.0
+// @version      2.3.1
 // @description  Fix Youtube styles.
 // @author       hiro
 // @match        https://www.youtube.com/*
@@ -12,23 +12,22 @@
 // ==/UserScript==
 
 let fixNarrowHeader = () => {
-    if (window.location.href.indexOf("/watch?") === -1) {
-        return;
-    }
     const container = document.querySelector("#masthead-container");
     const pageManager = document.querySelector("#page-manager");
     if (container === null || pageManager === null) {
         return;
     }
-    if (window.innerWidth < 800 && window.scrollY === 0) {
-        container.style.display = "none";
-        pageManager.style.setProperty("--ytd-toolbar-height", "0");
-        pageManager.style.setProperty("--ytd-masthead-height", "0");
-    } else {
-        container.style.display = "";
-        pageManager.style.setProperty("--ytd-toolbar-height", "");
-        pageManager.style.setProperty("--ytd-masthead-height", "");
+    if (window.location.href.indexOf("/watch?") > -1) {
+        if (window.innerWidth < 800 && window.scrollY === 0) {
+            container.style.display = "none";
+            pageManager.style.setProperty("--ytd-toolbar-height", "0");
+            pageManager.style.setProperty("--ytd-masthead-height", "0");
+            return;
+        }
     }
+    container.style.display = "";
+    pageManager.style.setProperty("--ytd-toolbar-height", "");
+    pageManager.style.setProperty("--ytd-masthead-height", "");
 };
 setInterval(fixNarrowHeader, 500);
 
