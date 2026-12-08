@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube My Style
 // @namespace    https://github.com/hirohiro716/
-// @version      3.0.0
+// @version      3.1.0
 // @description  Fix Youtube styles.
 // @author       hiro
 // @match        https://www.youtube.com/*
@@ -30,3 +30,19 @@ let fixNarrowHeader = () => {
     pageManager.style.setProperty("--ytd-masthead-height", "");
 };
 setInterval(fixNarrowHeader, 500);
+
+let fixSearchBox = () => {
+    const voiceSearchButton = document.querySelector("#voice-search-button");
+    if (voiceSearchButton !== null) {
+        voiceSearchButton.remove();
+    }
+    const createButton = document.querySelector("#buttons ytd-button-renderer");
+    if (createButton !== null && createButton.textContent === "作成") {
+        createButton.remove();
+    }
+    const searchInputBox = document.querySelector(".ytSearchboxComponentInputWrapper");
+    if (searchInputBox !== null) {
+        searchInputBox.style.width = "45dvw";
+    }
+};
+setInterval(fixSearchBox, 500);
